@@ -280,7 +280,7 @@ a { color: inherit; }
 .info__texto { display: flex; flex-direction: column; gap: 4px; }
 .info__titulo { font-weight: 700; font-size: 20px; line-height: 25px; }
 .info__sub { color: var(--suave); font-size: 15px; line-height: 21px; }
-.info__seta { color: var(--rose); font-weight: 700; font-size: 22px; line-height: 26px; flex: none; }
+.info__seta { width: 20px; height: 20px; color: var(--rose); flex: none; }
 
 /* ---------- rodapé — Figma 33:256 / 33:326 / 33:398 ---------- */
 
