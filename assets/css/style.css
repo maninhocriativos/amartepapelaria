@@ -1,184 +1,366 @@
-/*
- * Página de links da Amarte Papelaria.
- *
- * As cores e as fontes são as mesmas da loja (src/styles/tokens.css do repo
- * amarte-loja). Quem chega aqui pelo Instagram e clica em "Loja virtual"
- * precisa reconhecer que é a mesma casa — paleta diferente faria parecer
- * que o link levou para outro lugar.
- */
+/* Amarte Papelaria — página de links
+   Implementado a partir do Figma UWiLhjrPFYI4RoHJOC5ynM, página "04 · Amarte — Página de links".
+   Frames de referência: desktop 33:190 · tablet 33:260 · mobile 33:330.
+   1440 / 768 / 390 px são referências de leitura, não larguras fixas. */
 
 :root {
-  --navy: #223246;
-  --tinta: #223447;
-  --tinta-suave: #726967;
-  --rose: #d9afa7;
-  --rose-escuro: #a06d64;
-  --blush: #fbe5e3;
-  --creme: #faf6f3;
-  --marfim: #fcf9f6;
-  --borda: #e9dcd7;
-  --branco: #ffffff;
+  --navy:        #213248;
+  --rose:        #a9736e;
+  --rose-botao:  #efb0ac;
+  --blush:       #f3dfdc;
+  --areia:       #eee5dd;
+  --creme:       #faf6f3;
+  --branco:      #fffdfc;
+  --borda:       #dccfc9;
+  --suave:       #796d68;
 
-  --titulo: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --corpo: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serifada:    "Playfair Display", Georgia, "Times New Roman", serif;
+  --sem-serifa:  "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --raio-card:   8px;
+  --raio-info:   6px;
+  --raio-botao:  5px;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  min-height: 100vh;
-  padding: 36px 16px 48px;
+  margin: 0;
   background: var(--creme);
-  /* Um respiro de cor no topo, sem imagem: carrega instantâneo no 4G. */
-  background-image: radial-gradient(120% 60% at 50% 0%, var(--blush) 0%, var(--creme) 62%);
-  background-repeat: no-repeat;
-  color: var(--tinta);
-  font-family: var(--corpo);
+  color: var(--navy);
+  font-family: var(--sem-serifa);
+  font-size: 16px;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
+
+/* O atributo height do <img> vira hint de estilo e anula aspect-ratio. Sem isto, as fotos esticam. */
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, p { margin: 0; }
+
+a { color: inherit; }
+
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--navy);
+  color: var(--branco);
+  padding: 12px 18px;
+  border-radius: var(--raio-botao);
+  font-weight: 700;
+  z-index: 10;
+}
+.pular:focus { left: 16px; top: 16px; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* ---------- estrutura ---------- */
 
 .pagina {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
+  padding: 24px 20px 26px;
+}
+
+.hero, .secao, .rodape {
   width: 100%;
-  max-width: 460px;
-  margin: 0 auto;
+  max-width: 1080px;
+  margin-inline: auto;
 }
 
-/* ---------------------------------------------------------------- marca */
+/* ---------- botões — Figma 3:22 e 3:24 ---------- */
 
-.marca { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
-
-.selo {
-  width: 104px; height: 104px;
-  border-radius: 52px;
-  background: var(--branco);
-  box-shadow: 0 10px 28px rgba(34, 52, 71, .12);
-  object-fit: contain;
-}
-
-.marca h1 {
-  margin-top: 10px;
-  font-family: var(--titulo);
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--tinta);
-}
-
-.assinatura { font-size: 14px; line-height: 1.5; color: var(--tinta-suave); }
-
-.lugar {
-  font-size: 10px;
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: var(--raio-botao);
+  font-family: var(--sem-serifa);
   font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--rose-escuro);
+  font-size: 15px;
+  line-height: 18px;
+  text-decoration: none;
+  transition: transform .18s ease, filter .18s ease;
+}
+.botao--navy { background: var(--navy);      color: var(--branco); }
+.botao--rose { background: var(--rose-botao); color: var(--navy);  }
+
+@media (hover: hover) {
+  .botao:hover { filter: brightness(1.07); transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao { transition: none; }
+  .botao:hover { transform: none; }
 }
 
-/* ------------------------------------------------------------- cartões */
+/* ---------- hero — Figma 33:191 / 33:261 / 33:331 ---------- */
 
-.lista { display: flex; flex-direction: column; gap: 10px; }
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-radius: 6px;
+}
 
-.cartao {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+.hero__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.hero__marca {
+  display: flex;
   align-items: center;
   gap: 14px;
-  padding: 15px 18px;
-  border: 1px solid var(--borda);
-  border-radius: 14px;
-  background: var(--branco);
-  color: var(--tinta);
-  text-decoration: none;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-.cartao:hover,
-.cartao:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--rose);
-  box-shadow: 0 12px 26px rgba(34, 52, 71, .11);
-}
-.cartao:focus-visible { outline: 2px solid var(--rose-escuro); outline-offset: 3px; }
-.cartao:active { transform: translateY(0); }
+.hero__logo { width: 86px; height: auto; flex: none; }
 
-.icone {
-  display: flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px;
-  border-radius: 12px;
-  background: var(--marfim);
-  color: var(--rose-escuro);
+.hero__titulo {
+  font-family: var(--serifada);
+  font-weight: 600;
+  font-size: 41px;
+  line-height: 1.1;
+  letter-spacing: 0;
 }
 
-.texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.texto strong { font-size: 15px; font-weight: 700; line-height: 1.3; }
-.texto small { font-size: 12px; line-height: 1.45; color: var(--tinta-suave); }
-
-.seta { color: var(--rose-escuro); font-size: 18px; transition: transform 180ms ease; }
-.cartao:hover .seta { transform: translateX(3px); }
-
-/* O destaque é o único em navy: a loja é o destino principal da página. */
-.cartao.destaque {
-  border-color: transparent;
-  background: var(--navy);
-  color: var(--branco);
-  box-shadow: 0 14px 30px rgba(34, 52, 71, .22);
-}
-.cartao.destaque .icone { background: rgba(255, 255, 255, .12); color: var(--branco); }
-.cartao.destaque .texto small { color: rgba(255, 255, 255, .76); }
-.cartao.destaque .seta { color: var(--rose); }
-.cartao.destaque:hover { border-color: transparent; box-shadow: 0 18px 36px rgba(34, 52, 71, .28); }
-
-.cartao.zap .icone { background: #E7F4EC; color: #2E7D4F; }
-.cartao.insta .icone {
-  background: linear-gradient(135deg, #FDE7D3 0%, #FBD9DE 50%, #E8D7F2 100%);
-  color: #B8456E;
-}
-
-/* ------------------------------------------------------------ atalhos */
-
-.atalhos { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
-
-.atalhos a {
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: var(--branco);
-  border: 1px solid var(--borda);
-  color: var(--tinta);
+.hero__local {
+  margin-top: 3px;
+  color: var(--rose);
+  font-weight: 500;
   font-size: 12px;
-  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: .04em;
+}
+
+.hero__chamada { font-size: 17px; line-height: 22px; }
+
+.hero__botao { width: 100%; }
+
+.hero__foto img {
+  width: 100%;
+  aspect-ratio: 350 / 260;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------- seções ---------- */
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.secao__titulo {
+  font-family: var(--serifada);
+  font-weight: 600;
+  font-size: clamp(1.9375rem, 1.47rem + 1.9vw, 2.375rem); /* 31 → 38 */
+  line-height: 1.2;
+}
+.secao__titulo--grande {
+  font-size: clamp(1.9375rem, 1.26rem + 2.8vw, 2.625rem);  /* 31 → 42 */
+}
+
+#colecoes { gap: 16px; }
+
+/* ---------- coleções — Figma 33:203 / 33:210 / 33:217 ---------- */
+
+.colecao {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--raio-card);
+  overflow: hidden;
+}
+.colecao--blush { background: var(--blush); }
+.colecao--areia { background: var(--areia); }
+.colecao--navy  { background: var(--navy); color: var(--branco); }
+
+.colecao__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.colecao__titulo {
+  font-family: var(--serifada);
+  font-weight: 600;
+  font-size: clamp(1.9375rem, 1.55rem + 1.6vw, 2.5rem); /* 31 → 40 */
+  line-height: 1.16;
+}
+
+.colecao__texto {
+  color: var(--suave);
+  font-size: 16px;
+  line-height: 22px;
+}
+.colecao--navy .colecao__texto { color: var(--creme); }
+
+.colecao__conteudo .botao { width: 100%; }
+
+.colecao__foto { order: -1; }           /* no mobile a foto vem primeiro nos três cards */
+.colecao__foto img {
+  width: 100%;
+  aspect-ratio: 350 / 212;
+  object-fit: cover;
+}
+
+/* ---------- atendimento — Figma 33:227 e 33:233 ---------- */
+
+.canais {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.canal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--raio-card);
+}
+.canal--navy  { background: var(--navy); color: var(--branco); }
+.canal--blush { background: var(--blush); }
+
+.canal__titulo {
+  font-family: var(--serifada);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.125rem); /* 28 → 34 */
+  line-height: 1.2;
+}
+
+.canal__texto { font-size: 16px; line-height: 21px; color: var(--suave); }
+.canal--navy .canal__texto { color: var(--creme); }
+
+.canal__destaque { font-weight: 700; font-size: 17px; line-height: 22px; }
+
+.canal .botao { width: 100%; }
+
+/* ---------- informações úteis — Figma 33:241 / 33:246 / 33:251 ---------- */
+
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-info);
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  transition: border-color .18s ease, transform .18s ease;
 }
-.atalhos a:hover,
-.atalhos a:focus-visible { background: var(--blush); border-color: var(--rose); transform: translateY(-1px); }
-.atalhos a:focus-visible { outline: 2px solid var(--rose-escuro); outline-offset: 2px; }
-
-/* ------------------------------------------------------------- rodapé */
-
-.rodape { margin-top: 6px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
-.rodape a { color: var(--rose-escuro); font-size: 13px; font-weight: 700; text-decoration: none; }
-.rodape a:hover { text-decoration: underline; }
-.fino { font-size: 11px; color: var(--tinta-suave); }
-
-/* ------------------------------------------------------------- telas */
-
-@media (max-width: 380px) {
-  .cartao { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 11px; padding: 13px 14px; }
-  .icone { width: 38px; height: 38px; }
-  .marca h1 { font-size: 26px; }
-  .selo { width: 88px; height: 88px; border-radius: 44px; }
+@media (hover: hover) {
+  .info:hover { border-color: var(--rose); transform: translateY(-1px); }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .cartao, .seta, .atalhos a { transition: none; }
-  .cartao:hover { transform: none; }
+  .info { transition: none; }
+  .info:hover { transform: none; }
 }
 
-/* O tema escuro do aparelho não deve apagar a marca: a página clareia o
-   fundo de propósito, porque é a identidade da loja. */
-@media (prefers-color-scheme: dark) {
-  body { background: var(--creme); }
+.info__texto { display: flex; flex-direction: column; gap: 4px; }
+.info__titulo { font-weight: 700; font-size: 20px; line-height: 25px; }
+.info__sub { color: var(--suave); font-size: 15px; line-height: 21px; }
+.info__seta { color: var(--rose); font-weight: 700; font-size: 22px; line-height: 26px; flex: none; }
+
+/* ---------- rodapé — Figma 33:256 / 33:326 / 33:398 ---------- */
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.rodape__divisoria {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--borda);
+}
+
+.rodape__link {
+  color: var(--rose);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+}
+.rodape__link:hover { text-decoration: underline; }
+
+.rodape__direitos { color: var(--suave); font-size: 13px; line-height: 17px; }
+
+/* ================= tablet — Figma 33:260 (768) ================= */
+
+@media (min-width: 48rem) {
+  .pagina { gap: 28px; padding: 40px 32px; }
+  .hero, .secao, .rodape { max-width: 704px; }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+  }
+  .hero__texto { flex: 0 0 46%; gap: 18px; padding: 16px; }
+  .hero__marca { flex-direction: column; align-items: flex-start; gap: 0; }
+  .hero__logo { width: 112px; }
+  .hero__nome { display: flex; flex-direction: column-reverse; gap: 4px; }
+  .hero__titulo { font-size: clamp(3.25rem, 2.2rem + 2.2vw, 4.5rem); }
+  .hero__local { margin-top: 0; font-weight: 700; font-size: 13px; line-height: 16px; }
+  .hero__chamada { font-size: clamp(1.125rem, .95rem + .4vw, 1.3125rem); line-height: 1.33; }
+  .hero__botao { width: auto; align-self: flex-start; }
+  .hero__foto { flex: 1 1 auto; align-self: stretch; }
+  .hero__foto img { height: 100%; aspect-ratio: auto; min-height: 444px; border-radius: 6px; }
+
+  #colecoes { gap: 20px; }
+
+  .colecao { flex-direction: row; align-items: stretch; }
+  .colecao--invertida { flex-direction: row-reverse; }
+  .colecao__conteudo { flex: 0 0 48%; gap: 17px; padding: 26px; justify-content: center; }
+  .colecao__foto { order: 0; flex: 1 1 auto; }
+  .colecao__foto img { height: 100%; min-height: 300px; aspect-ratio: auto; }
+  .colecao__conteudo .botao { width: auto; align-self: flex-start; }
+
+  .canais { flex-direction: row; }
+  .canal { flex: 1 1 0; padding: 28px; }
+  .canal .botao { width: auto; align-self: flex-start; margin-top: auto; }
+
+  .info { padding: 20px; }
+}
+
+/* ================= desktop — Figma 33:190 (1440) ================= */
+
+@media (min-width: 64rem) {
+  .pagina { gap: 34px; padding: 40px 24px; }
+  .secao, .rodape { max-width: 1080px; }
+  .hero { max-width: 1280px; border-radius: 10px; }
+
+  .hero__texto { flex: 0 0 520px; padding: 24px; }
+  .hero__foto img { min-height: 540px; border-radius: 8px; }
+
+  .colecao__conteudo { flex: 0 0 490px; padding: 38px; }
+  .colecao__foto img { min-height: 318px; }
+  .colecao__texto { font-size: 18px; line-height: 25px; }
+
+  .canal { padding: 28px; }
 }
