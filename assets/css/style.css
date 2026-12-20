@@ -322,11 +322,11 @@ a { color: inherit; }
     gap: 0;
   }
   .hero__texto { flex: 0 0 46%; gap: 18px; padding: 16px; }
-  .hero__marca { flex-direction: column; align-items: flex-start; gap: 0; }
+  .hero__marca { flex-direction: column; align-items: flex-start; gap: 18px; }
   .hero__logo { width: 112px; }
-  .hero__nome { display: flex; flex-direction: column-reverse; gap: 4px; }
+  .hero__nome { display: flex; flex-direction: column-reverse; gap: 18px; }
   .hero__titulo { font-size: clamp(3.25rem, 2.2rem + 2.2vw, 4.5rem); }
-  .hero__local { margin-top: 0; font-weight: 700; font-size: 13px; line-height: 16px; }
+  .hero__local { margin-top: 0; font-weight: 700; font-size: 13px; line-height: 16px; letter-spacing: .08em; }
   .hero__chamada { font-size: clamp(1.125rem, .95rem + .4vw, 1.3125rem); line-height: 1.33; }
   .hero__botao { width: auto; align-self: flex-start; }
   .hero__foto { flex: 1 1 auto; align-self: stretch; }
